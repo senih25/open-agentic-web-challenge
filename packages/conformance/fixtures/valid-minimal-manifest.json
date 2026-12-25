@@ -1,0 +1,28 @@
+{
+  "brand": "Minimal Valid Agent",
+  "networks": [
+    {
+      "name": "minimal_agent",
+      "front_man": "minimal_assistant",
+      "hocon": "./minimal_agent.network.json",
+      "description": "Minimal valid Profile 0.2 agent manifest fixture."
+    }
+  ],
+  "allowed_peers": [
+    "https://partner.example"
+  ],
+  "theme": {
+    "primary": "#0c6e5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "minimal_agent",
+        "front_man": "minimal_assistant",
+        "url": "https://caller.example/minimal_agent"
+      }
+    ],
+    "imports": []
+  }
+}

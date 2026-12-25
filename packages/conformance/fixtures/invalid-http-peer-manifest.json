@@ -1,0 +1,13 @@
+{
+  "brand": "Insecure HTTP Peer",
+  "networks": [
+    {
+      "name": "insecure_agent",
+      "front_man": "insecure_assistant",
+      "hocon": "./insecure_agent.network.json"
+    }
+  ],
+  "allowed_peers": [
+    "http://partner.example"
+  ]
+}

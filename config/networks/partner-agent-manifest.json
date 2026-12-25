@@ -34,7 +34,7 @@
     "reason": "This is a static browser bundle. No public MCP facade is exposed."
   },
   "theme": {
-    "primary": "#12977f"
+    "primary": "#0c6e5c"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

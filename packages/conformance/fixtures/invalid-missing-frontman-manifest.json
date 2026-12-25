@@ -1,0 +1,10 @@
+{
+  "brand": "Missing Frontman",
+  "networks": [
+    {
+      "name": "broken_agent",
+      "hocon": "./broken_agent.network.json"
+    }
+  ],
+  "allowed_peers": []
+}

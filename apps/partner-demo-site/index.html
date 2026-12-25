@@ -6,20 +6,22 @@
   <meta name="theme-color" content="#10332f">
   <meta name="description" content="An independent read-only partner agent with fictional public housing information examples for the TrustMesh interoperability demo.">
   <title>Open Housing Guide — Independent Agentic Web partner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6e5c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assistant-runtime.css">
   <script type="module" src="./site-runtime.ts"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="/">
-      <span class="brand-mark">O</span>
+      <span class="brand-mark" aria-hidden="true">O</span>
       <span>open housing guide<span class="brand-dot">.</span></span>
     </a>
     <span class="partner-label">INDEPENDENT PARTNER NETWORK</span>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div>
         <p class="eyebrow">READ-ONLY · SAMPLE DATA · MVP PROFILE 0.2</p>
@@ -68,7 +70,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="/"><span class="brand-mark">O</span><span>open housing guide<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">O</span><span>open housing guide<span class="brand-dot">.</span></span></a>
     <span>TrustMesh partner demonstration · Fictional data only</span>
   </footer>
   <script type="module" src="./dataset.js"></script>

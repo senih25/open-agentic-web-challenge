@@ -1,0 +1,11 @@
+# TrustMesh
+
+> Consent-carrying service handoffs for the Open Agentic Web (MVP Profile 0.2).
+
+TrustMesh lets a visitor review and approve the exact fields sent to an independent partner agent website before any cross-origin call is made, and records a redacted SHA-256 disclosure receipt locally.
+
+## Agentic Discovery
+
+- [Agent Manifest](/agent-manifest.json): Network capabilities, origins, and bridge metadata.
+- [Links](/links.json): Declared peer network links for this site.
+- [Network Definition](/trustmesh_services.network.json): Front agent and allowed tools.

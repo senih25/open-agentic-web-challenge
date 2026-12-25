@@ -4,6 +4,7 @@ import {
   preparePeerRequest,
   verifyDisclosureReceipt,
 } from "../../packages/delegation-gateway/src/index.ts";
+import { verifyReceiptJson } from "../../packages/receipts/src/index.ts";
 
 const PEER = {
   url: "https://benefits.example/guide",
@@ -254,6 +255,31 @@ async function recordDecision(approved) {
     el("consent-note").textContent = "You declined. No request was sent and no partner was contacted.";
     toast("Handoff rejected. Nothing was sent.");
   }
+
+  const downloadBtn = el("download-receipt");
+  if (downloadBtn && !downloadBtn.disabled) {
+    downloadBtn.focus();
+  } else {
+    el("receipt-card")?.focus();
+  }
+}
+
+function invalidatePreparedRequest() {
+  if (!state.request) return;
+  state.request = null;
+  state.decisions.clear();
+  el("review-status").textContent = "NEEDS RE-PREPARE";
+  el("review-status").className = "status-pill";
+  el("approve-handoff").disabled = true;
+  el("reject-handoff").disabled = true;
+  const list = el("disclosure-list");
+  list.replaceChildren();
+  const empty = document.createElement("div");
+  empty.className = "disclosure-empty";
+  empty.textContent = "Request changed. Prepare your request again to review the updated fields.";
+  list.append(empty);
+  el("share-count").textContent = `0 of ${disclosureFields.length}`;
+  el("consent-note").textContent = "Request changed after preparation. Prepare again before approving.";
 }
 
 function downloadReceipt() {
@@ -269,7 +295,11 @@ function downloadReceipt() {
   URL.revokeObjectURL(url);
 }
 
-el("request-summary").addEventListener("input", updateSummaryCount);
+el("service-category").addEventListener("change", invalidatePreparedRequest);
+el("request-summary").addEventListener("input", () => {
+  updateSummaryCount();
+  invalidatePreparedRequest();
+});
 el("prepare-request").addEventListener("click", async () => {
   try {
     await prepareRequest();
@@ -289,6 +319,77 @@ el("reject-handoff").addEventListener("click", () => void recordDecision(false).
 }));
 el("download-receipt").addEventListener("click", downloadReceipt);
 updateSummaryCount();
+
+function renderVerifyResult(result) {
+  const container = el("verify-receipt-result");
+  if (!container) return;
+  container.replaceChildren();
+
+  const header = document.createElement("div");
+  header.className = "verify-result-header";
+  const badge = document.createElement("span");
+  badge.className = `verify-badge ${result.valid ? "valid" : "invalid"}`;
+  badge.textContent = result.valid ? "VALID INTEGRITY" : "INVALID RECEIPT";
+  const kind = document.createElement("span");
+  kind.className = "verify-kind";
+  kind.textContent = result.wrappedPeerResult
+    ? `${result.kind} + peerResult`
+    : result.kind;
+  header.append(badge, kind);
+  container.append(header);
+
+  if (result.summary) {
+    const summary = document.createElement("p");
+    summary.className = "verify-summary";
+    summary.textContent = `Decision: ${result.summary.decision} · Origin: ${result.summary.peerOrigin || "local"} · Shared: ${result.summary.sharedCount} · Withheld: ${result.summary.withheldCount}`;
+    container.append(summary);
+  }
+
+  if (result.errors.length) {
+    const list = document.createElement("ul");
+    list.className = "verify-errors";
+    for (const err of result.errors) {
+      const li = document.createElement("li");
+      li.textContent = err;
+      list.append(li);
+    }
+    container.append(list);
+  }
+
+  const boundary = document.createElement("p");
+  boundary.className = "verify-boundary";
+  boundary.textContent = result.trustBoundaryNote;
+  container.append(boundary);
+}
+
+async function runReceiptVerification() {
+  const input = el("verify-receipt-input");
+  if (!input) return;
+  const result = await verifyReceiptJson(input.value);
+  renderVerifyResult(result);
+}
+
+el("verify-receipt-btn")?.addEventListener("click", () => {
+  void runReceiptVerification().catch((error) => {
+    renderVerifyResult({
+      valid: false,
+      kind: "unknown",
+      wrappedPeerResult: false,
+      trustBoundaryNote: "Hash verification confirms local integrity against tampering of the recorded receipt fields, not publisher identity, remote execution, or cryptographic non-repudiation.",
+      errors: [error instanceof Error ? error.message : "Verification failed."],
+    });
+  });
+});
+
+el("verify-receipt-file")?.addEventListener("change", async (event) => {
+  const target = event.target;
+  const file = target && target.files && target.files[0];
+  if (!file) return;
+  const text = await file.text();
+  const input = el("verify-receipt-input");
+  if (input) input.value = text;
+  await runReceiptVerification();
+});
 
 
 // Cross-site peer receipts are emitted by site-runtime.ts after the visitor

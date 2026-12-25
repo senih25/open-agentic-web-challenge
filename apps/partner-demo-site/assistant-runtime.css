@@ -1,15 +1,15 @@
 /* Runtime assistant layout adapted from the Apache-2.0 Agentic Web starter. */
-#assistant-status { color: #68827a; font-size: 10px; }
+#assistant-status { color: #4b645c; font-size: 10px; }
 #agent-app {
   --ns-font: "DM Sans",sans-serif;
   --ns-bg: #ffffff;
   --ns-fg: #17352f;
-  --ns-primary: #11977d;
-  --ns-accent: #11977d;
+  --ns-primary: #0c6e5c;
+  --ns-accent: #0c6e5c;
   --ns-border: #dfebe6;
   --ns-panelbg: #ffffff;
   --ns-msgbg: #f3f8f6;
-  --ns-muted: #6d8179;
+  --ns-muted: #4f635b;
 }
 .assistant-panels { display: grid; grid-template-columns: minmax(0,1fr) 240px; gap: 16px; margin-top: 16px; }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 650px; }

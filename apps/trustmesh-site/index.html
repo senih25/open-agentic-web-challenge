@@ -6,16 +6,18 @@
   <meta name="theme-color" content="#101b2d">
   <meta name="description" content="TrustMesh gives you control over what independent AI agents receive when they hand off a service request.">
   <title>TrustMesh — Service handoff, on your terms</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23274ee0'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./agent-runtime.css">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./site-runtime.ts"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="TrustMesh home">
+    <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">T</span>
-      <span>trustmesh<span class="brand-dot">.</span></span>
+      <span>trustmesh<span class="brand-dot">.</span><span class="sr-only"> home</span></span>
     </a>
     <nav aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
@@ -24,7 +26,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> OPEN AGENTIC WEB · PROFILE 0.2</p>
@@ -85,8 +87,8 @@
           </select>
           <label class="field-label" for="request-summary">A short summary</label>
           <textarea id="request-summary" rows="3" maxlength="240">I need to understand which public housing support services may be relevant.</textarea>
-          <div class="field-hint"><span>Sample request · No personal details needed</span><span id="summary-count">83 / 240</span></div>
-          <div class="request-destination"><span class="destination-icon">◎</span><span><b>Simulated partner</b><small>Simulated Benefits Guide · local demo</small></span><span class="arrow">↗</span></div>
+          <div class="field-hint"><span>Sample request · No personal details needed</span><span id="summary-count">75 / 240</span></div>
+          <div class="request-destination"><span class="destination-icon" aria-hidden="true">◎</span><span><b>Open Benefits Guide</b><small>SIMULATED PEER · Local demo</small></span><span class="arrow" aria-hidden="true">↗</span></div>
           <button class="button button-primary button-full" id="prepare-request">Prepare controlled handoff <span aria-hidden="true">→</span></button>
           <p class="microcopy">Nothing is sent when you prepare a request.</p>
         </section>
@@ -96,14 +98,14 @@
           <h3 id="consent-title">Choose what to share</h3>
           <p class="panel-description">The partner only receives fields you explicitly allow. Unlisted data stays on this page.</p>
           <div class="peer-banner">
-            <span class="peer-avatar">OB</span>
-            <span><b>Open Benefits Guide</b><small>SIMULATED PEER · No request leaves this page</small></span>
-            <span class="external-mark">↗</span>
+            <span class="peer-avatar" aria-hidden="true">OB</span>
+            <span><b>Open Benefits Guide</b><small>SIMULATED PEER · Local demo · No request leaves this page</small></span>
+            <span class="external-mark" aria-hidden="true">↗</span>
           </div>
           <div class="disclosure-list" id="disclosure-list">
             <div class="disclosure-empty">Prepare your request to review the exact fields.</div>
           </div>
-          <div class="payload-summary"><span>Fields approved to share</span><b id="share-count">0 of 3</b></div>
+          <div class="payload-summary"><span>Fields approved to share</span><b id="share-count">0 of 4</b></div>
           <div class="consent-actions">
             <button class="button button-quiet" id="reject-handoff" disabled>Keep everything here</button>
             <button class="button button-primary" id="approve-handoff" disabled>Approve this handoff</button>
@@ -140,13 +142,32 @@
       <div class="peer-receipts" id="peer-receipt-list" aria-live="polite">
         <p class="peer-receipts-empty">No cross-site handoff has been approved in this session.</p>
       </div>
-      <div class="receipt-card" id="receipt-card">
-        <div class="receipt-placeholder"><span class="placeholder-icon">▤</span><b>No handoff yet</b><span>Prepare a request and make a decision to create a local receipt.</span></div>
+      <div class="receipt-card" id="receipt-card" tabindex="-1">
+        <div class="receipt-placeholder"><span class="placeholder-icon" aria-hidden="true">▤</span><b>No handoff yet</b><span>Prepare a request and make a decision to create a local receipt.</span></div>
       </div>
       <div class="receipt-actions">
         <button class="button button-secondary" id="download-receipt" disabled>Download receipt JSON ↓</button>
         <span class="receipt-note">Receipt stores field names and digests, not the sample values.</span>
       </div>
+
+      <section class="receipt-verifier" aria-labelledby="verifier-title">
+        <div class="verifier-header">
+          <div>
+            <h3 id="verifier-title">Verify receipt JSON offline</h3>
+            <p>Check any exported TrustMesh disclosure receipt or peer bundle locally. Verification recomputes the canonical SHA-256 digest in this browser without network calls.</p>
+          </div>
+          <label class="button button-quiet verifier-upload" for="verify-receipt-file">
+            Upload .json file
+            <input id="verify-receipt-file" type="file" accept=".json,application/json">
+          </label>
+        </div>
+        <label class="field-label" for="verify-receipt-input">Receipt JSON</label>
+        <textarea id="verify-receipt-input" rows="5" spellcheck="false" placeholder="Paste a TrustMesh receipt JSON or exported peer receipt bundle…"></textarea>
+        <div class="verifier-actions">
+          <button class="button button-secondary" id="verify-receipt-btn" type="button">Verify receipt integrity</button>
+        </div>
+        <div id="verify-receipt-result" class="verify-result" role="status" aria-live="polite"></div>
+      </section>
     </section>
 
     <section class="how-section" id="how-it-works">
@@ -177,7 +198,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="/"><span class="brand-mark">T</span><span>trustmesh<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>trustmesh<span class="brand-dot">.</span></span></a>
     <span>Open Agentic Web Challenge · MVP Profile 0.2 baseline</span>
     <span>Built for user-controlled agent collaboration.</span>
   </footer>

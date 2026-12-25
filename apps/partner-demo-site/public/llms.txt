@@ -1,0 +1,11 @@
+# Open Housing Guide
+
+> Independent read-only partner agent with fictional public housing guidance examples for the TrustMesh interoperability demo (MVP Profile 0.2).
+
+Open Housing Guide exposes a read-only bridge capability (`website_search_housing_guidance`) over fictional sample records. It does not decide eligibility or submit applications.
+
+## Agentic Discovery
+
+- [Agent Manifest](/agent-manifest.json): Network capabilities, allowed callers, and bridge metadata.
+- [Links](/links.json): Declared peer network links for this site.
+- [Network Definition](/open_housing_guide.network.json): Front agent and read-only tool configuration.

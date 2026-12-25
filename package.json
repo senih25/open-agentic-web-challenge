@@ -18,7 +18,7 @@
     "build": "npm run sync:runtime && npm run networks:build && npm run build:trustmesh && npm run build:partner",
     "preview": "vite preview --config vite.config.ts",
     "preview:partner": "vite preview --config vite.partner.config.ts",
-    "typecheck": "tsc --noEmit -p packages/delegation-gateway/tsconfig.json && tsc --noEmit -p tsconfig.app.json",
+    "typecheck": "tsc --noEmit -p packages/delegation-gateway/tsconfig.json && tsc --noEmit -p packages/receipts/tsconfig.json && tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "test:gateway": "vitest run packages/delegation-gateway/tests",
     "test:runtime": "vitest run packages/web-runtime/tests",
